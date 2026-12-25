@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Tests</title><pre id="log"></pre>
+<script src="../data.js"></script><script src="../logic.js"></script>
+<script>
+let failed = 0, n = 0;
+const same = (name, got, want) => { n++; const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) failed++; log.textContent += (ok ? "ok    " : "FAIL  ") + name + (ok ? "" : ` got ${JSON.stringify(got)} want ${JSON.stringify(want)}`) + "\n"; };
+const m = buildMatcher(TERMS), names = t => annotate(t, m).filter(p => p.term).map(p => p.term.term);
+same("longest term wins", names("a double materiality assessment"), ["Double materiality"]);
+same("plural and case", names("UNDERTAKINGS"), ["Undertaking"]);
+same("hyphens and line breaks", names("net-zero and scope\n3"), ["Net zero", "Scope 3"]);
+same("no match inside words", names("immaterial, Scope 35, marshall"), []);
+same("adjacent terms", names("CSRD, ESRS"), ["CSRD", "ESRS"]);
+same("subscript unit", names("5 tCO₂e"), ["CO2 equivalent"]);
+const raw = "<img src=x onerror=alert(1)> shall\n end";
+same("text is preserved", annotate(raw, m).map(p => p.text ?? p).join(""), raw);
+same("every name resolves", TERMS.flatMap(t => [t.term, ...t.aliases]).filter(x => names(x).length !== 1), []);
+same("names are unique", new Set(TERMS.flatMap(t => [t.term, ...t.aliases]).map(x => x.toLowerCase())).size, TERMS.flatMap(t => [t.term, ...t.aliases]).length);
+same("search and topic filter", searchTerms(TERMS, "scope 3", "Climate").map(t => t.term), ["Scope 3"]);
+const likely = a => checkRules({ base: "eu", staff: 0, turnover: 0, branch: false, asked: false, ...a }).filter(r => r.level === "likely").map(r => r.id);
+same("small EU", likely({}), []);
+same("EU staff only", likely({ staff: 2 }), []);
+same("EU turnover only", likely({ turnover: 2 }), []);
+same("large EU", likely({ staff: 1, turnover: 1 }), ["csrd", "esrs", "taxonomy"]);
+same("very large EU", likely({ staff: 2, turnover: 2 }), ["csrd", "esrs", "taxonomy", "csddd"]);
+same("non-EU without branch", likely({ base: "non", turnover: 1 }), []);
+same("non-EU with branch", likely({ base: "non", turnover: 1, branch: true }), ["csrd", "esrs"]);
+same("non-EU very large, no branch", likely({ base: "non", turnover: 2 }), ["csddd"]);
+log.textContent += `\n${n - failed} of ${n} passed`;
+</script></html>

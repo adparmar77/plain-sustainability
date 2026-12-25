@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Sustainability</title>
+<meta name="description" content="CSRD, SBTi and other sustainability rules explained in plain language.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='10' width='32' height='14' fill='%23ffd84a'/><path d='M4 17h24' stroke='%23142b52' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#top"><mark>Plain</mark> Sustainability</a>
+  <nav aria-label="Main"><a href="#guides">Guides</a><a href="#check">Does it affect me?</a><a href="#glossary">Glossary</a></nav>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Sustainability rules, in words you’d actually use</h1>
+    <p class="lead">Paste a paragraph from CSRD, SBTi or a customer questionnaire. The jargon gets highlighted and explained.</p>
+    <div class="tool">
+      <div class="pane">
+        <label for="input">Your text</label>
+        <textarea id="input" rows="8" maxlength="20000" spellcheck="false"></textarea>
+        <div class="samples" id="samples"><span>Try an example:</span></div>
+      </div>
+      <div class="pane">
+        <h2 class="label">What it’s talking about</h2>
+        <p id="output" class="output"></p>
+        <p id="count" class="muted" role="status"></p>
+      </div>
+      <dl id="notes" class="notes"></dl>
+    </div>
+    <p class="muted">This matches words against the glossary below. It doesn’t rewrite the text, and what you paste stays in your browser.</p>
+  </section>
+
+  <section id="guides">
+    <h2>The rules, one at a time</h2>
+    <div class="tabs" role="tablist" aria-label="Rules" id="tabs"></div>
+    <article id="guide" role="tabpanel" tabindex="0"></article>
+  </section>
+
+  <section id="check">
+    <h2>Does it affect me?</h2>
+    <p>Answer for your whole group, not just one office.</p>
+    <form id="form">
+      <fieldset><legend>Where is the parent company based?</legend>
+        <label><input type="radio" name="base" value="eu" checked> In the EU</label>
+        <label><input type="radio" name="base" value="non"> Outside the EU</label></fieldset>
+      <fieldset data-for="eu"><legend>How many employees, on average?</legend>
+        <label><input type="radio" name="staff" value="0" checked> Up to 1,000</label>
+        <label><input type="radio" name="staff" value="1"> 1,001 to 5,000</label>
+        <label><input type="radio" name="staff" value="2"> More than 5,000</label></fieldset>
+      <fieldset><legend id="turnoverLegend"></legend>
+        <label><input type="radio" name="turnover" value="0" checked> Up to €450 million</label>
+        <label><input type="radio" name="turnover" value="1"> More than €450 million, up to €1.5 billion</label>
+        <label><input type="radio" name="turnover" value="2"> More than €1.5 billion</label></fieldset>
+      <fieldset data-for="non"><legend>Do you have an EU subsidiary or branch with more than €200 million turnover?</legend>
+        <label><input type="radio" name="branch" value="yes"> Yes</label>
+        <label><input type="radio" name="branch" value="no" checked> No</label></fieldset>
+      <fieldset><legend>Do customers or investors ask about your climate impact?</legend>
+        <label><input type="radio" name="asked" value="yes"> Yes</label>
+        <label><input type="radio" name="asked" value="no" checked> No</label></fieldset>
+    </form>
+    <div id="result" aria-live="polite"></div>
+    <p class="muted">A starting point, not legal advice. It leaves out exemptions, franchise rules, financial-sector rules and national differences.</p>
+  </section>
+
+  <section id="glossary">
+    <h2>Glossary</h2>
+    <div class="filters">
+      <label>Search <input type="search" id="search" placeholder="e.g. Scope 3"></label>
+      <label>Topic <select id="group"><option value="">All topics</option></select></label>
+    </div>
+    <p id="found" class="muted" role="status"></p>
+    <dl id="terms" class="terms"></dl>
+  </section>
+</main>
+<footer><p>Facts last checked <span id="checked"></span>. Rules change, so confirm with the official text before you act. This is an independent project, not connected to the EU or SBTi.</p></footer>
+<script src="data.js"></script><script src="logic.js"></script><script src="app.js"></script>
+</body>
+</html>
